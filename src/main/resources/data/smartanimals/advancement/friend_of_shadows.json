@@ -1,0 +1,23 @@
+{
+  "parent": "smartanimals:sound_of_silence",
+  "display": {
+    "icon": {
+      "id": "smartanimals:silent_blade"
+    },
+    "title": {
+      "translate": "advancements.smartanimals.friend_of_shadows.title"
+    },
+    "description": {
+      "translate": "advancements.smartanimals.friend_of_shadows.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "friend_of_shadows": {
+      "trigger": "smartanimals:friend_of_shadows"
+    }
+  }
+}

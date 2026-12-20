@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:nether/distract_piglin",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "smartanimals:lap_by_lap"
+      }
+    },
+    "title": {
+      "translate": "advancements.smartanimals.lap_by_lap.title"
+    },
+    "description": {
+      "translate": "advancements.smartanimals.lap_by_lap.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trust_cycle": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

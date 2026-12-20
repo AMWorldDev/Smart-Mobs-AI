@@ -1,0 +1,11 @@
+{
+  "ui.click": {
+    "sounds": [
+      {
+        "name": "smartanimals:ui/click",
+        "stream": false
+      }
+    ],
+    "replace": false
+  }
+}

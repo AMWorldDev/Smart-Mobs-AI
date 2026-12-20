@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:nether/distract_piglin",
+  "display": {
+    "icon": {
+      "id": "smartanimals:silent_blade"
+    },
+    "title": {
+      "text": "Sound of Silence"
+    },
+    "description": {
+      "text": "Get the Silent Blade"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_silent_blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "smartanimals:silent_blade"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

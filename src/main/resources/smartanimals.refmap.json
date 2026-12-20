@@ -1,0 +1,429 @@
+{
+  "target": "@env(DEFAULT_CONFIG_DIRS)",
+  "mixins": {
+    "com.smartanimals.mixin.BastionTheftMixin": {
+      "class": "net.minecraft.world.level.block.ChestBlock",
+      "methods": {
+        "smartAnimals$recordBastionLootTheft": "useWithoutItem"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PiglinBlockBreakTrustMixin": {
+      "class": "net.minecraft.world.level.block.Block",
+      "methods": {
+        "smartAnimals$recordGoldBlockBreakTrustPenalty": "playerWillDestroy"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.BeeScoutMixin": {
+      "class": "net.minecraft.world.entity.animal.bee.Bee",
+      "methods": {
+        "smartAnimals$registerMovementGoal": "registerGoals",
+        "smartAnimals$observeColony": "tick",
+        "smartAnimals$saveScoutData": "addAdditionalSaveData",
+        "smartAnimals$loadScoutData": "readAdditionalSaveData"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.BlazeEntityMixin": {
+      "class": "net.minecraft.world.entity.monster.Blaze",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.CatEntityMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.CatSitOnBlockGoalMixin": {
+      "class": "net.minecraft.world.entity.ai.goal.CatSitOnBlockGoal",
+      "methods": {
+        "smartAnimals$usePerchGoalForChests": "isValidTarget"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.ChickenEntityMixin": {
+      "class": "net.minecraft.world.entity.animal.chicken.Chicken",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.CowEntityMixin": {
+      "class": "net.minecraft.world.entity.animal.cow.AbstractCow",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.CowMilkLimitMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartanimals$captureHeld": "mobInteract",
+        "smartanimals$countMilk": "mobInteract"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.ContainerClickMixin": {
+      "class": "net.minecraft.world.inventory.AbstractContainerMenu",
+      "methods": {
+        "smartAnimals$containerClick": "clicked"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.CreeperBlindSpotMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$rollBlindSpot": "finalizeSpawn",
+        "smartAnimals$saveBlindSpot": "addAdditionalSaveData",
+        "smartAnimals$readBlindSpot": "readAdditionalSaveData",
+        "smartAnimals$blindSpotTick": "tick"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.DogEntityMixin": {
+      "class": "net.minecraft.world.entity.animal.wolf.Wolf",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.EndermanEntityMixin": {
+      "class": "net.minecraft.world.entity.monster.Enderman",
+      "methods": {
+        "smartAnimals$leaveBoat": "customServerAiStep",
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.EndermanMinecartDismountMixin": {
+      "class": "net.minecraft.world.entity.LivingEntity",
+      "methods": {
+        "smartAnimals$endermanLeaveMinecart": "rideTick"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.EndermanPearlInterceptionMixin": {
+      "class": "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl",
+      "methods": {
+        "smartAnimals$endermanPearlInterception": "onHit"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.GoalSelectorAccessor": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$getGoalSelector": "goalSelector",
+        "smartAnimals$getTargetSelector": "targetSelector"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.HorseEntityMixin": {
+      "class": "net.minecraft.world.entity.animal.equine.AbstractHorse",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.IronGolemEntityMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.ItemEntityAccessor": {
+      "class": "net.minecraft.world.entity.item.ItemEntity",
+      "methods": {
+        "smartAnimals$getThrower": "thrower"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.MilkBucketItemMixin": {
+      "class": "net.minecraft.world.item.Item",
+      "methods": {
+        "smartAnimals$milkPoison": "finishUsingItem"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.SilverfishSwarmMixin": {
+      "class": "net.minecraft.world.entity.monster.Silverfish",
+      "methods": {
+        "smartAnimals$detectSwarmTarget": "tick"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.SilverfishWakeUpFriendsGoalMixin": {
+      "class": "net.minecraft.world.entity.monster.Silverfish$SilverfishWakeUpFriendsGoal",
+      "methods": {
+        "smartAnimals$deferVanillaWakeDuringSwarm": "canUse",
+        "smartAnimals$ignoreDamageWakeDuringSwarm": "notifyHurt"
+      },
+      "fields": {
+        "silverfish": "silverfish",
+        "lookForFriends": "lookForFriends"
+      }
+    },
+    "com.smartanimals.mixin.RemoveStatusEffectsConsumeEffectMixin": {
+      "class": "net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect",
+      "methods": {
+        "smartAnimals$keepPiglinCurseWhenDrinkingMilk": "apply"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PigEntityMixin": {
+      "class": "net.minecraft.world.entity.animal.pig.Pig",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PiglinAiMixin": {
+      "class": "net.minecraft.world.entity.monster.piglin.PiglinAi",
+      "methods": {
+        "smartAnimals$trackGoldPickup": "pickUpItem",
+        "smartAnimals$checkBarterReward": "getBarterResponseItems",
+        "smartAnimals$goldSaveCountsAsGoldArmor": "isWearingSafeArmor",
+        "smartAnimals$visibleSilentBladeIsLoved": "isPlayerHoldingLovedItem",
+        "smartAnimals$silentBladeWarriorTargetsGoldArmor": "isNearestValidAttackTarget"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PiglinDeathTrustMixin": {
+      "class": "net.minecraft.world.entity.LivingEntity",
+      "methods": {
+        "smartAnimals$decreasePiglinTrust": "die"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PiglinEntityMixin": {
+      "class": "net.minecraft.world.entity.monster.piglin.Piglin",
+      "methods": {
+        "smartAnimals$customPiglinBarter": "mobInteract",
+        "smartAnimals$disableGroundGoldBarter": "wantsToPickUp"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PiglinTickMixin": {
+      "class": "net.minecraft.world.entity.monster.piglin.Piglin",
+      "methods": {
+        "smartAnimals$tradingTick": "customServerAiStep"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PlayerSilentBladeAttackMixin": {
+      "class": "net.minecraft.world.entity.player.Player",
+      "methods": {
+        "smartAnimals$defineSilentBladeAttack": "defineSynchedData",
+        "smartAnimals$startSilentBladeAttack": "attack",
+        "smartAnimals$tickSilentBladeAttack": "tick"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PillagerEntityMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PillagerRetargetMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$retargetTick": "tick"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.SheepEntityMixin": {
+      "class": "net.minecraft.world.entity.animal.sheep.Sheep",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.SmartMobsMessageMixin": {
+      "class": "net.minecraft.server.level.ServerPlayer",
+      "methods": {
+        "smartAnimals$filterMessage": "sendSystemMessage",
+        "smartAnimals$filterActionBarMessage": "sendSystemMessage"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.SpiderPoisonBiteMixin": {
+      "class": "net.minecraft.world.entity.player.Player",
+      "methods": {
+        "smartAnimals$spiderPoisonBite": "hurtServer"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.SkeletonHybridMixin": {
+      "class": "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton",
+      "methods": {
+        "smartAnimals$registerHybridCombat": "registerGoals",
+        "smartAnimals$rollHybridVariant": "finalizeSpawn"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.UndeadMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartanimals$addUndeadShelterGoal": "<init>"
+      },
+      "fields": {
+        "goalSelector": "goalSelector"
+      }
+    },
+    "com.smartanimals.mixin.WardenEntityMixin": {
+      "class": "net.minecraft.world.entity.monster.warden.Warden",
+      "methods": {
+        "smartAnimals$activateRage": "hurtServer",
+        "smartAnimals$rageTimer": "tick"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.WitchEntityMixin": {
+      "class": "net.minecraft.world.entity.monster.Witch",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.ZombieEntityMixin": {
+      "class": "net.minecraft.world.entity.monster.zombie.Zombie",
+      "methods": {
+        "smartAnimals$registerGoals": "registerGoals",
+        "smartAnimals$giveWeapon": "finalizeSpawn",
+        "smartAnimals$reconcileWeapons": "tick"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.WindChargeRicochetMixin": {
+      "class": "net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.AbstractWindCharge",
+      "methods": {
+        "smartAnimals$bounce": "onHit"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.SnowballFreezeHitMixin": {
+      "class": "net.minecraft.world.entity.projectile.Projectile",
+      "methods": {
+        "smartAnimals$recordSnowballHit": "onHitEntity"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.WindChargeFallingSpikeMixin": {
+      "class": "net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.AbstractWindCharge",
+      "methods": {
+        "smartAnimals$knockFallingSpike": "onHitEntity"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.SnowballFreezeTickMixin": {
+      "class": "net.minecraft.world.entity.LivingEntity",
+      "methods": {
+        "smartAnimals$updateSnowballFreezing": "tick"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.PigVariantAccessor": {
+      "class": "net.minecraft.world.entity.animal.pig.Pig",
+      "methods": {
+        "smartAnimals$setVariant": "setVariant"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.FrogVariantAccessor": {
+      "class": "net.minecraft.world.entity.animal.frog.Frog",
+      "methods": {
+        "smartAnimals$setVariant": "setVariant"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.WinterUndeadSunMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$preventWinterUndeadBurning": "burnUndead"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.GoldenDandelionGrowthMixin": {
+      "class": "net.minecraft.world.entity.AgeableMob",
+      "methods": {
+        "smartAnimals$tryGrowthBoost": "mobInteract",
+        "smartAnimals$applyGrowthBoost": "aiStep",
+        "smartAnimals$saveGrowthBoost": "addAdditionalSaveData",
+        "smartAnimals$loadGrowthBoost": "readAdditionalSaveData"
+      },
+      "fields": {
+        "ageLockParticleTimer": "ageLockParticleTimer"
+      }
+    },
+    "com.smartanimals.mixin.BreezeReflectMixin": {
+      "class": "net.minecraft.world.entity.LivingEntity",
+      "methods": {
+        "smartAnimals$reflect": "hurtServer"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.BreezeDataMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$defineDecoyData": "defineSynchedData",
+        "smartAnimals$saveDecoy": "addAdditionalSaveData",
+        "smartAnimals$readDecoy": "readAdditionalSaveData"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.mixin.BreezeBehaviorMixin": {
+      "class": "net.minecraft.world.entity.Mob",
+      "methods": {
+        "smartAnimals$behaviours": "serverAiStep"
+      },
+      "fields": {}
+    }
+  },
+  "client": {
+    "com.smartanimals.client.mixin.PlayerRendererMixin": {
+      "class": "net.minecraft.client.renderer.entity.player.AvatarRenderer",
+      "methods": {
+        "smartAnimals$extractSilentBladeAttack": "extractRenderState"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.client.mixin.SilentBladePlayerModelMixin": {
+      "class": "net.minecraft.client.model.player.PlayerModel",
+      "methods": {
+        "smartAnimals$playSilentBladeAttack": "setupAnim"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.client.mixin.SmartMobsMessageClientMixin": {
+      "class": "net.minecraft.client.gui.Hud",
+      "methods": {
+        "smartAnimals$handleSmartMobsMessage": "setOverlayMessage",
+        "smartAnimals$renderSmartMobsHud": "extractRenderState"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.client.mixin.LivingEntityDecoyAlphaMixin": {
+      "class": "net.minecraft.client.renderer.entity.LivingEntityRenderer",
+      "methods": {
+        "smartAnimals$markDecoy": "extractRenderState",
+        "smartAnimals$decoyRenderType": "getRenderType",
+        "smartAnimals$decoyTint": "getModelTint"
+      },
+      "fields": {}
+    },
+    "com.smartanimals.client.mixin.CatSleepZMixin": {
+      "class": "net.minecraft.client.renderer.entity.LivingEntityRenderer",
+      "methods": {
+        "smartAnimals$submitSleepZ": "submit"
+      },
+      "fields": {}
+    }
+  }
+}
